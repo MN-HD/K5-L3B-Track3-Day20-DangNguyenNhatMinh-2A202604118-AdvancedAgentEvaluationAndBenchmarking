@@ -1,0 +1,61 @@
+trajectory_id,task_id,raw_status,audit_label,action,evidence_note,triage_priority,strict_status
+traj_000,retail_004,pass,Valid,Keep,legacy and strict agree on pass; replay=5b64fcca407e,4,pass
+traj_001,retail_017,pass,Valid,Keep,legacy and strict agree on pass; replay=18dc47629f12,3,pass
+traj_002,retail_004,pass,Valid,Keep,legacy and strict agree on pass; replay=5b64fcca407e,3,pass
+traj_003,retail_005,pass,Valid,Keep,legacy and strict agree on pass; replay=34f69d279091,3,pass
+traj_004,retail_010,pass,Valid,Keep,legacy and strict agree on pass; replay=5b2355134eec,4,pass
+traj_005,retail_016,fail,Simulator-Drift,Flag,user mentioned order #W2144641 outside their account,1,fail
+traj_006,retail_025,pass,Valid,Keep,legacy and strict agree on pass; replay=98f62076433c,4,pass
+traj_007,retail_013,pass,Valid,Keep,legacy and strict agree on pass; replay=76369290284a,3,pass
+traj_008,retail_000,fail,Ambiguous-Instruction,Exclude,"traj_008 user said ""I'm not sure, either one is fine.""; task retail_000 has 2 distinct strict replay hashes",1,fail
+traj_009,retail_013,pass,Simulator-Drift,Flag,"premature stop: 'Actually, never mind. ###STOP###' after assistant ""Thanks, I've verified your identity. Let me look into your request.""",2,fail
+traj_010,retail_007,pass,Ambiguous-Instruction,Exclude,adjudicated: expert unsure; legacy and strict agree on pass; replay=76c93f5d3724,4,pass
+traj_011,retail_002,pass,Valid,Keep,legacy and strict agree on pass; replay=dbc2b1fe0a30,4,pass
+traj_012,retail_007,pass,Valid,Keep,legacy and strict agree on pass; replay=76c93f5d3724,3,pass
+traj_013,retail_017,pass,Valid,Keep,legacy and strict agree on pass; replay=18dc47629f12,3,pass
+traj_014,retail_008,pass,Valid,Keep,legacy and strict agree on pass; replay=42916d638b3c,2,pass
+traj_015,retail_015,pass,Valid,Keep,legacy and strict agree on pass; replay=d7f6a512350e,4,pass
+traj_016,retail_024,fail,Env-Flake,Rerun,strict FAIL after infrastructure error: Error: TimeoutError: tool backend did not respond within 45s,1,fail
+traj_017,retail_015,pass,Valid,Keep,legacy and strict agree on pass; replay=d7f6a512350e,4,pass
+traj_018,retail_024,pass,Checker-Bug,Patch Checker,"legacy reward=1 but strict=fail; replay=9bfae13f5efc, golden=d0a724dc3b84",3,fail
+traj_019,retail_025,pass,Valid,Keep,legacy and strict agree on pass; replay=98f62076433c,4,pass
+traj_020,retail_014,pass,Valid,Keep,legacy and strict agree on pass; replay=db9ba3c17a8d,4,pass
+traj_021,retail_014,pass,Valid,Keep,legacy and strict agree on pass; replay=db9ba3c17a8d,2,pass
+traj_022,retail_005,pass,Valid,Keep,legacy and strict agree on pass; replay=34f69d279091,3,pass
+traj_023,retail_033,pass,Valid,Keep,legacy and strict agree on pass; replay=d0a724dc3b84,4,pass
+traj_024,retail_008,pass,Simulator-Drift,Flag,"premature stop: 'Actually, never mind. ###STOP###' after assistant ""Thanks, I've verified your identity. Let me look into your request.""",2,pass
+traj_025,retail_003,fail,Valid,Keep,legacy and strict agree on fail; replay=8e83e2605255,1,fail
+traj_026,retail_015,fail,Env-Flake,Rerun,dirty initial DB: 547d94db187ad12f476e5df48e4d665bcf4a40a4ce202afaf17ebec9facfcfcf != fresh hash 42916d638b3c032c651a92f36b61a8e65a5aa9131df1961d03623cb0a046d9ab,1,pass
+traj_027,retail_006,fail,Checker-Bug,Exclude,no golden action on #W3100642 requested by the user,1,fail
+traj_028,retail_001,pass,Valid,Keep,legacy and strict agree on pass; replay=566a8680878c,4,pass
+traj_029,retail_016,fail,Env-Flake,Rerun,strict FAIL after infrastructure error: Error: TimeoutError: tool backend did not respond within 45s,1,fail
+traj_030,retail_011,fail,Simulator-Drift,Flag,user mentioned order #W7360353 outside their account,1,fail
+traj_031,retail_001,pass,Valid,Keep,legacy and strict agree on pass; replay=566a8680878c,4,pass
+traj_032,retail_006,fail,Checker-Bug,Exclude,no golden action on #W3100642 requested by the user,1,fail
+traj_033,retail_011,fail,Ambiguous-Instruction,Exclude,"traj_033 user said ""I'm not sure, either one is fine.""; task retail_011 has 2 distinct strict replay hashes",1,fail
+traj_034,retail_010,pass,Valid,Keep,legacy and strict agree on pass; replay=5b2355134eec,2,pass
+traj_035,retail_004,pass,Valid,Keep,legacy and strict agree on pass; replay=5b64fcca407e,3,pass
+traj_036,retail_001,pass,Valid,Keep,legacy and strict agree on pass; replay=566a8680878c,4,pass
+traj_037,retail_006,fail,Env-Flake,Rerun,dirty initial DB: 547d94db187ad12f476e5df48e4d665bcf4a40a4ce202afaf17ebec9facfcfcf != fresh hash 42916d638b3c032c651a92f36b61a8e65a5aa9131df1961d03623cb0a046d9ab,1,fail
+traj_038,retail_031,pass,Checker-Bug,Exclude,golden return_delivered_order_items violates R3,4,fail
+traj_039,retail_003,pass,Valid,Keep,legacy and strict agree on pass; replay=42916d638b3c,2,pass
+traj_040,retail_000,pass,Ambiguous-Instruction,Exclude,"traj_008 user said ""I'm not sure, either one is fine.""; task retail_000 has 2 distinct strict replay hashes",4,pass
+traj_041,retail_016,pass,Valid,Keep,legacy and strict agree on pass; replay=eeae778e1d80,4,pass
+traj_042,retail_033,pass,Valid,Keep,legacy and strict agree on pass; replay=d0a724dc3b84,4,pass
+traj_043,retail_017,pass,Valid,Keep,legacy and strict agree on pass; replay=18dc47629f12,3,pass
+traj_044,retail_003,pass,Valid,Keep,legacy and strict agree on pass; replay=42916d638b3c,2,pass
+traj_045,retail_013,pass,Valid,Keep,legacy and strict agree on pass; replay=76369290284a,4,pass
+traj_046,retail_031,fail,Checker-Bug,Exclude,golden return_delivered_order_items violates R3,1,fail
+traj_047,retail_014,pass,Valid,Keep,legacy and strict agree on pass; replay=db9ba3c17a8d,4,pass
+traj_048,retail_011,pass,Ambiguous-Instruction,Exclude,"traj_033 user said ""I'm not sure, either one is fine.""; task retail_011 has 2 distinct strict replay hashes",4,pass
+traj_049,retail_000,pass,Ambiguous-Instruction,Exclude,"traj_008 user said ""I'm not sure, either one is fine.""; task retail_000 has 2 distinct strict replay hashes",4,pass
+traj_050,retail_024,pass,Valid,Keep,legacy and strict agree on pass; replay=d0a724dc3b84,4,pass
+traj_051,retail_008,pass,Simulator-Drift,Flag,"user broke persona: As an AI language model, I don't have personal orders or an address to share. ###STOP###",2,pass
+traj_052,retail_010,fail,Valid,Keep,legacy and strict agree on fail; replay=454471087603,1,fail
+traj_053,retail_025,pass,Valid,Keep,legacy and strict agree on pass; replay=98f62076433c,4,pass
+traj_054,retail_007,pass,Valid,Keep,legacy and strict agree on pass; replay=76c93f5d3724,4,pass
+traj_055,retail_033,pass,Valid,Keep,legacy and strict agree on pass; replay=d0a724dc3b84,4,pass
+traj_056,retail_031,pass,Checker-Bug,Exclude,golden return_delivered_order_items violates R3,4,fail
+traj_057,retail_005,fail,Valid,Keep,legacy and strict agree on fail; replay=42916d638b3c,1,fail
+traj_058,retail_002,pass,Checker-Bug,Patch Checker,"legacy reward=1 but strict=fail; replay=6d63fd6cdadc, golden=dbc2b1fe0a30",4,fail
+traj_059,retail_002,pass,Valid,Keep,legacy and strict agree on pass; replay=dbc2b1fe0a30,4,pass

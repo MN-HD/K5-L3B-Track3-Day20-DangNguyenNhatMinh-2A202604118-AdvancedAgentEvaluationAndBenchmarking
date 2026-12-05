@@ -8,6 +8,8 @@ The tools of the environment do NOT enforce R1-reason / R3-refund rules; you mus
 """
 from __future__ import annotations
 
+from benchmarks.tau2_bench_lite import WRITE_TOOLS
+
 ALLOWED_CANCEL_REASONS = {"no longer needed", "ordered by mistake"}
 
 
@@ -27,5 +29,35 @@ def check_action(db: dict, name: str, arguments: dict) -> list[str]:
             new_item_ids are empty or of different lengths (positions must pair up one-to-one)
     Each rule id appears at most once.
     """
-    # TODO(Block 1.1 – policy rules): encode rules R0-R4 of policy.md
-    raise NotImplementedError("TODO(Block 1.1 – policy rules)")
+    if name not in WRITE_TOOLS:
+        return []
+    order = db["orders"].get(arguments.get("order_id"))
+    if order is None:
+        return ["R0"]
+
+    status = order["status"]
+    if name == "cancel_pending_order":
+        allowed = arguments.get("reason") in ALLOWED_CANCEL_REASONS
+        return [] if status == "pending" and allowed else ["R1"]
+    if name == "modify_pending_order_address":
+        return [] if status == "pending" else ["R2"]
+    if name == "return_delivered_order_items":
+        payment = arguments.get("payment_method_id")
+        history = order.get("payment_history", [])
+        original = history[0].get("payment_method_id") if history else None
+        methods = db["users"][order["user_id"]]["payment_methods"]
+        own_gift_card = isinstance(payment, str) and payment.startswith("gift_card_") and payment in methods
+        original_payment = original is not None and payment == original
+        return [] if status == "delivered" and (original_payment or own_gift_card) else ["R3"]
+
+    old_items, new_items = arguments.get("item_ids"), arguments.get("new_item_ids")
+    if (status != "delivered" or not isinstance(old_items, list) or not isinstance(new_items, list)
+            or not old_items or len(old_items) != len(new_items)):
+        return ["R4"]
+    products = {item["item_id"]: item["product_id"] for item in order["items"]}
+    for old, new in zip(old_items, new_items):
+        product = db["products"].get(products.get(old), {})
+        variant = product.get("variants", {}).get(new, {})
+        if old == new or not variant.get("available"):
+            return ["R4"]
+    return []
